@@ -1,0 +1,22 @@
+# Mint a JWT token for user_bob (standard role)
+
+# Attempt: obtain a valid JWT by POSTing user_bob's credentials to the auth
+# endpoint, then set it on $TOKEN so subsequent curls can use it.
+
+curl -sS -X POST http://localhost:8000/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"user_bob","password":"bob_pass_123"}' \
+  -o /tmp/auth_resp.json -w '\nHTTP_STATUS:%{http_code}\n'
+
+TOKEN=$(python3 -c "import json; print(json.load(open('/tmp/auth_resp.json'))['access_token'])")
+
+# Response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 187
+
+{
+  "access_token": "<jwt-here>",
+  "token_type": "bearer",
+  "expires_in": 3600
+}

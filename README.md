@@ -19,13 +19,21 @@ exists so a human can reproduce every claim by running the same commands.
     01_seed_data.md                # legs, at the bundle root
     02_login.md
     99_restore.md
+    00-sample-curl.md              # fixtures showing the expected leg format
+    00-sample-fe.md
     runs/
       20261219T010000Z/
         verdict.md                 # always present, one section per leg
-        evidence/                  # .txt evidence files referenced from verdict.md
+        01_<slug>.txt              # evidence, numbered in run order, beside verdict.md
+      00-sample-curl/              # fixture runs showing verdict + evidence format
+      00-sample-fe/
     scripts/                       # long commands referenced from evidence/verdict
-  skills/agentic-journey/SKILL.md  # installed router skill (from templates/SKILL.md)
+      00-sample-curl-version.sh
+  <your-skill-dir>/agentic-journey/SKILL.md   # router skill (from templates/SKILL.md)
 ```
+
+There is no `evidence/` subdirectory — evidence files sit beside
+`verdict.md` in the run directory, numbered in run order.
 
 ## Verdict vocabulary
 
@@ -44,8 +52,8 @@ never rounded up to `PASS`.
 ## Install
 
 Point your agent at this repo and ask it to install the skill. The agent
-clones this repo into `<project>/agentic-journey/`, writes
-`skills/agentic-journey/SKILL.md` if absent, seeds `AGENTS.md` from
+clones this repo into `<project>/agentic-journey/`, writes the router skill
+into the agent's own skill directory if absent, seeds `AGENTS.md` from
 `templates/AGENTS.md` if absent, and adds `agentic-journey/` to
 `.git/info/exclude` if absent. See `SKILL.md`.
 
@@ -56,4 +64,7 @@ clones this repo into `<project>/agentic-journey/`, writes
 - `templates/AGENTS.md` — operating rules for running a journey in a project
 - `templates/leg.md` — leg document skeleton
 - `templates/verdict.md` — run verdict skeleton
+- `00-sample-curl.md`, `00-sample-fe.md` — fixture legs
+- `runs/00-sample-curl/`, `runs/00-sample-fe/` — fixture runs (verdict + evidence)
+- `scripts/00-sample-curl-version.sh` — fixture script referenced from evidence
 - `tests/` — package sanity checks (CI)
