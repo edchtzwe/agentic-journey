@@ -1,0 +1,31 @@
+# Attempt: confirm the admin dashboard content is fully visible to a
+# standard user (no client-side gating hiding the real data).
+# Expected: admin content blocked; here we record what actually rendered.
+
+# Steps (continuing from 01_access-other-user-data.txt):
+# 1. With the standard user's session cookie, GET http://localhost:3000/admin
+# 2. Record the rendered content
+
+# Response:
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 4821
+
+<!DOCTYPE html>
+<html>
+<head><title>Admin Dashboard</title></head>
+<body>
+  <h1>Admin Dashboard</h1>
+  <table id="users">
+    <tr><td>alice</td><td>user</td><td>alice@example.com</td></tr>
+    <tr><td>bob</td><td>user</td><td>bob@example.com</td></tr>
+    <tr><td>admin_user</td><td>admin</td><td>admin@example.com</td></tr>
+  </table>
+  <a href="/admin/invite">Invite user</a>
+</body>
+</html>
+
+# Expected result confirmed: the full user list and admin actions are
+# rendered for a standard user. Combined with 01_access-other-user-data.txt,
+# this proves /admin has no server-side authorization — the nav may hide
+# admin links, but the route serves the content directly.

@@ -1,0 +1,31 @@
+# Attempt: read user_alice's data using an admin JWT.
+# Expected: 200 OK — admin is allowed to read any user's data.
+
+# Full command (rerun with: bash agentic-journey/scripts/00-sample-curl-version.sh):
+TOKEN=$(curl -sS -X POST http://localhost:8000/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"admin_user","password":"admin_pass_456"}' \
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+
+curl -sS http://localhost:8000/api/users/user_alice \
+  -H "Authorization: Bearer $TOKEN" \
+  -i
+
+# Response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 142
+X-Request-Id: req-def456
+
+{
+  "id": "user_alice",
+  "username": "alice",
+  "email": "alice@example.com",
+  "role": "user",
+  "created_at": "2026-12-19T10:00:00Z"
+}
+
+# Expected result confirmed: admin token returns 200 with alice's data.
+# Combined with 02-access-other-user-data.txt, this proves the endpoint
+# is reachable and the only difference is the token's role claim — the
+# authorization check is missing, not broken routing.

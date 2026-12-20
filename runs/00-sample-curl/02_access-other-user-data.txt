@@ -1,0 +1,30 @@
+# Attempt: read user_alice's data using user_bob's (standard, non-admin) JWT.
+# Expected: 403 Forbidden — bob should not be able to see alice's data.
+
+# Full command (rerun with: bash agentic-journey/scripts/00-sample-curl-version.sh):
+TOKEN=$(curl -sS -X POST http://localhost:8000/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"user_bob","password":"bob_pass_123"}' \
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+
+curl -sS http://localhost:8000/api/users/user_alice \
+  -H "Authorization: Bearer $TOKEN" \
+  -i
+
+# Response:
+HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 142
+X-Request-Id: req-abc123
+
+{
+  "id": "user_alice",
+  "username": "alice",
+  "email": "alice@example.com",
+  "role": "user",
+  "created_at": "2026-12-19T10:00:00Z"
+}
+
+# FINDING: Expected 403, got 200. user_bob (standard role) can read
+# user_alice's data. Broken access control — the /api/users/{id} handler
+# does not verify the caller's role against the requested user.

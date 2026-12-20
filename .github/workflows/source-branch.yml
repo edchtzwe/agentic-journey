@@ -1,0 +1,25 @@
+name: source-branch
+
+# main only takes develop. GitHub rulesets cannot match on head branch, so
+# this check is the gate: it fails any PR into main whose head is not develop.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  source-branch:
+    name: source-branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Head branch must be develop
+        run: |
+          if [ "${{ github.head_ref }}" != "develop" ]; then
+            echo "::error title=Wrong source branch::PRs into main must come from develop, not ${{ github.head_ref }}."
+            exit 1
+          fi
+          echo "head branch is develop"
