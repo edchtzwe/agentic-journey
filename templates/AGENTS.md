@@ -14,6 +14,8 @@ Everything a run does should be recorded here so it can be repeated.
 - Numbered markdown at the bundle root: `01_seed_data.md` … `99_restore.md`.
 - Write legs before running them; the leg list is the scope contract.
 - Every suite ends with a restore leg that undoes its state.
+- `00-sample-curl.md` and `00-sample-fe.md` are fixtures showing the
+  expected format — do not run them against a real system.
 
 ## Runs
 
@@ -22,9 +24,15 @@ Everything a run does should be recorded here so it can be repeated.
 - `verdict.md` is always present: one section per leg, each with exactly one
   verdict — `PASS`, `FAIL`, `WARN` or `INCONCLUSIVE` — and links to evidence.
 - Never round an incomplete leg up to `PASS`; use `INCONCLUSIVE` and say why.
+- `runs/00-sample-curl/` and `runs/00-sample-fe/` are fixture runs showing
+  the expected verdict and evidence format — not real results.
 
 ## Evidence
 
+- Evidence files sit **beside** `verdict.md` in the run directory — there is
+  no `evidence/` subdirectory.
+- Name them in run order: `01_<slug>.txt`, `02_<slug>.txt`, … If a finding
+  was the 7th item run, it is `07_<slug>.txt`.
 - Every finding carries evidence. A success case can be a text file holding
   the commands and the responses.
 - Evidence is written by the agent, not by a parser. The agent looks at the

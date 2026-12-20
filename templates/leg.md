@@ -19,4 +19,5 @@ What a correct system does.
 
 ## Evidence to capture
 
-Which requests/responses, and where they go (`runs/<timestamp>/evidence/…`).
+Which requests/responses, and where they go — beside `verdict.md` in the
+run directory as `NN_<slug>.txt` (there is no `evidence/` subdirectory).

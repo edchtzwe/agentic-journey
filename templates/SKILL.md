@@ -23,6 +23,8 @@ first, from the user's stated scope. Lock the scope before running anything.
 - Always include a restore leg (`99_restore.md`) that undoes the suite.
 - Use `templates/leg.md` as the skeleton.
 - Do not make it up as you go. If a leg is not written, it is not in scope.
+- `00-sample-curl.md` and `00-sample-fe.md` are fixtures showing the
+  expected format — never run them against a real system.
 
 ### 2. Run a suite
 
@@ -34,6 +36,17 @@ When requirements are met, fire away. Read `agentic-journey/AGENTS.md` for
 the project's operating rules before running: it holds what the target is,
 how to authenticate, where evidence goes, and project-specific setup. It is
 user-edited per project.
+
+## Verdict rules
+
+- `runs/<timestamp>/verdict.md` is written every run — always.
+- One section per leg, each with exactly one verdict: `PASS`, `FAIL`,
+  `WARN` or `INCONCLUSIVE`.
+- Evidence files sit beside `verdict.md` in the run directory (no
+  `evidence/` subdirectory), numbered in run order: `01_<slug>.txt`,
+  `02_<slug>.txt`, …
+- Every finding carries evidence a human can rerun. Never round an
+  incomplete leg up to `PASS`.
 
 ## Operating rules
 

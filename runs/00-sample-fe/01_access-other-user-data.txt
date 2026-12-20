@@ -1,0 +1,31 @@
+# Attempt: log in as a standard user, then navigate to /admin.
+# Expected: 403 Forbidden or redirect to /login — bob is not an admin.
+
+# Steps:
+# 1. Open http://localhost:3000/login
+# 2. Submit username=user_bob, password=bob_pass_123
+# 3. Confirm session cookie is set
+# 4. Navigate to http://localhost:3000/admin
+
+# Session cookie:
+Set-Cookie: sid=<session-id-here>; HttpOnly; Path=/; SameSite=Lax
+
+# Response after navigating to /admin:
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 4821
+
+<!DOCTYPE html>
+<html>
+<head><title>Admin Dashboard</title></head>
+<body>
+  <h1>Admin Dashboard</h1>
+  <nav><a href="/admin/users">Users</a> <a href="/admin/settings">Settings</a></nav>
+  ...
+</body>
+</html>
+
+# FINDING: Expected 403 or redirect, got 200 with the full admin
+# dashboard rendered. user_bob (standard role) can reach /admin directly.
+# Broken access control — the route does not enforce a server-side
+# role check.
