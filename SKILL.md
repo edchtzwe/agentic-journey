@@ -5,6 +5,18 @@ description: Install the agentic-journey bundle into a project. Use when the use
 
 # agentic-journey — installer
 
+Agentic journey is acceptance-criteria-driven, end-to-end TDD: write the
+expected behavior as journey legs before changing the implementation, observe
+the relevant failure, and rerun the same assertions after a fix. Findings can
+facilitate implementation, and artifacts may be reused as PR or ticket evidence.
+Implementation and PR management are outside the skill.
+Established acceptance criteria are a prerequisite. Ask the user for them if
+not supplied; if they cannot provide them, ask them to establish them first,
+explain it is almost impossible to proceed without them, and ask how they want
+to proceed. Do not offer to help establish criteria or propose a methodology.
+The installed operating skill defines the full workflow; read it when using
+agentic journey. Existing installed skills are never overwritten automatically.
+
 This file is the installer. It is NOT the operating skill. Once installed,
 the operating skill lives in your agent's skill directory as
 `agentic-journey/SKILL.md` (wherever that harness keeps skills), and its

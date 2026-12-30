@@ -74,3 +74,53 @@ def test_sample_script_referenced():
 def test_no_root_agents_md():
     # This repo carries README.md only; AGENTS.md lives in templates/.
     assert not (ROOT / "AGENTS.md").exists()
+
+
+def test_operating_skill_states_tdd_workflow():
+    skill = " ".join((ROOT / "templates/SKILL.md").read_text().split())
+    for phrase in (
+        "agentic TDD", "established acceptance criteria", "before changing",
+        "genuine red baseline", "INCONCLUSIVE", "same scoped assertions",
+        "PR or ticket evidence", "frontend discovery", "method, URL", "Redact cookies",
+        "prewritten, locked", "99_restore.md",
+    ):
+        assert phrase in skill, f"operating skill missing {phrase!r}"
+
+
+def test_installer_explains_tdd_and_reads_operating_skill():
+    skill = (ROOT / "SKILL.md").read_text()
+    for phrase in ("TDD", "before changing the implementation", "PR or ticket", "read it"):
+        assert phrase in skill, f"installer missing {phrase!r}"
+
+
+def test_both_skills_require_established_acceptance_criteria():
+    for path in (ROOT / "SKILL.md", ROOT / "templates/SKILL.md"):
+        skill = " ".join(path.read_text().split()).lower()
+        for phrase in (
+            "established acceptance criteria",
+            "ask the user for",
+            "almost impossible to proceed without",
+            "how they want to proceed",
+        ):
+            assert phrase in skill, f"{path.name} missing {phrase!r}"
+        assert "derive product outcomes" not in skill
+
+
+def test_operating_skill_does_not_offer_acceptance_criteria_help():
+    skill = " ".join((ROOT / "templates/SKILL.md").read_text().split()).lower()
+    assert "do not offer to help establish" in skill
+    assert "do not propose a methodology" in skill
+    assert "do not invent or infer" in skill
+
+
+def test_tdd_skills_keep_implementation_and_pr_work_outside_scope():
+    for path in (ROOT / "SKILL.md", ROOT / "templates/SKILL.md"):
+        skill = " ".join(path.read_text().split()).lower()
+        for phrase in (
+            "facilitate implementation",
+            "may be reused as pr or ticket evidence",
+            "implementation and pr management are outside the skill",
+        ):
+            assert phrase in skill, f"{path.name} missing {phrase!r}"
+        assert "make the implementation change" not in skill
+        assert "use the run outputs as the pr/ticket" not in skill
